@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday 🎉</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#fff0f6;
+      --bg2:#ffe4ec;
+      --ink:#452749;
+      --accent:#ff4da6;
+      --accent-2:#ff9ecd;
+      --gold:#ffd166;
+      --white:#ffffff;
+      --shadow: 0 10px 30px rgba(0,0,0,.12);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--ink);
+      background: radial-gradient(1200px 800px at 80% -10%, var(--bg1), transparent 60%),
+                  radial-gradient(1000px 700px at -10% 90%, var(--bg2), transparent 60%),
+                  linear-gradient(180deg, #fff8fb 0%, #ffeef6 100%);
+      min-height:100svh;
+      overflow-x:hidden;
+    }
+
+    /* subtle hearts background */
+    body::before{
+      content:""; position:fixed; inset:0; pointer-events:none; opacity:.08;
+      background-image: radial-gradient(circle at 10px 10px, #ff6fa3 3px, transparent 4px),
+                        radial-gradient(circle at 30px 30px, #ff6fa3 3px, transparent 4px),
+                        radial-gradient(circle at 50px 10px, #ff6fa3 3px, transparent 4px);
+      background-size:60px 60px; filter: blur(.2px);
+    }
+
+    .container{ max-width:1100px; margin-inline:auto; padding: clamp(16px, 3vw, 32px); }
+
+    header{
+      display:flex; flex-direction:column; align-items:center; text-align:center; gap:.5rem; margin-top:clamp(12px, 3vh, 28px);
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:.5rem; padding:.35rem .75rem; border-radius:999px;
+      background:rgba(255,77,166,.12); border:1px solid rgba(255,77,166,.35); font-weight:600; font-size:.9rem;
+      backdrop-filter: blur(6px);
+    }
+    h1{
+      font-family:"Great Vibes", cursive; font-size: clamp(48px, 8vw, 96px); line-height:1; margin: .1rem 0 .3rem;
+      color:#d81b60; text-shadow:0 6px 14px rgba(216,27,96,.18);
+    }
+    .subtitle{ font-size: clamp(16px, 2.2vw, 22px); opacity:.9; }
+
+    .stage{ position:relative; display:grid; place-items:center; margin: clamp(20px, 5vh, 48px) auto; }
+
+    /* CSS Cake */
+    .cake{ position:relative; width:min(360px, 88vw); height:270px; filter: drop-shadow(0 12px 20px rgba(0,0,0,.12)); }
+    .plate{ position:absolute; left:50%; transform:translateX(-50%); bottom:0; width:105%; height:26px; background:linear-gradient(#fff, #f1d7e3);
+      border-radius:40px; box-shadow: inset 0 6px 10px rgba(0,0,0,.08);
+    }
+    .layer{ position:absolute; left:50%; transform:translateX(-50%); width:100%; border-radius:18px; background:linear-gradient(180deg, #ffe4ec 0%, #ffc8dc 100%);
+      border:2px solid #ffb3d1; box-shadow: var(--shadow);
+    }
+    .layer.tier3{ bottom:120px; height:70px; width:55%; }
+    .layer.tier2{ bottom:70px; height:80px; width:80%; }
+    .layer.tier1{ bottom:20px; height:90px; width:100%; }
+    .drip{ position:absolute; width:18px; height:26px; background:#ff9ecd; border-radius: 10px; top:0; }
+    .drip:nth-child(1){ left:18%; height:34px; }
+    .drip:nth-child(2){ left:38%; }
+    .drip:nth-child(3){ left:58%; height:32px; }
+    .drip:nth-child(4){ left:78%; height:28px; }
+
+    /* candles */
+    .candle{ position:absolute; width:18px; height:60px; background: repeating-linear-gradient(45deg, #fff, #fff 8px, #ffd6ea 8px, #ffd6ea 16px);
+      border-radius:6px; left:50%; transform:translateX(-50%); top:-40px; box-shadow:0 2px 0 #f0b2cf inset;
+    }
+    .flame{ position:absolute; left:50%; transform:translateX(-50%); top:-20px; width:20px; height:28px; background:radial-gradient(circle at 60% 40%, #fff5a6 35%, #ffb703 60%, #ff6f00 80%);
+      border-radius:50% 50% 50% 50%/60% 60% 40% 40%; filter: drop-shadow(0 0 14px rgba(255,183,3,.8));
+      animation: flicker 1.2s infinite ease-in-out;
+    }
+    @keyframes flicker{ 0%,100%{ transform:translateX(-50%) scale(1); } 50%{ transform:translateX(-50%) scale(1.07); } }
+
+    /* floating balloons */
+    .balloon{ position:absolute; width:64px; height:80px; border-radius:50% 50% 45% 45%; background:var(--accent);
+      box-shadow: inset 0 -10px 20px rgba(0,0,0,.12); animation: float 12s ease-in-out infinite; }
+    .balloon::after{ content:""; position:absolute; left:50%; transform:translateX(-50%); bottom:-18px; width:2px; height:120px; background:rgba(0,0,0,.15); }
+    .balloon:nth-child(1){ left:6%; top:58%; animation-delay:-2s; background:#ff6fa3; }
+    .balloon:nth-child(2){ left:12%; top:18%; animation-delay:-4s; background:#ffc75f; }
+    .balloon:nth-child(3){ right:10%; top:26%; animation-delay:-6s; background:#8fd3fe; }
+    .balloon:nth-child(4){ right:4%; top:66%; animation-delay:-1s; background:#c3f584; }
+    @keyframes float{ 0%,100%{ transform:translateY(0)} 50%{ transform:translateY(-22px)} }
+
+    /* CTA Button */
+    .actions{ display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+    .btn{ cursor:pointer; border:none; border-radius:16px; padding:14px 20px; font-weight:700; font-size:1rem; letter-spacing:.3px;
+      background: linear-gradient(135deg, #ff6fa3, #ff9ecd); color:var(--white); box-shadow:0 10px 18px rgba(255,111,163,.32);
+      transition: transform .15s ease, box-shadow .2s ease, filter .2s ease; }
+    .btn:hover{ transform: translateY(-2px); box-shadow:0 14px 24px rgba(255,111,163,.38); }
+    .btn:active{ transform: translateY(1px); }
+
+    /* Video Modal */
+    .video-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      background: rgba(0, 0, 0, .85);
+      z-index: 60;
+    }
+    .video-modal {
+      width: 90vw;
+      max-width: 500px;
+      aspect-ratio: 9 / 16;
+      background: #000;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,.3);
+    }
+    .video-modal iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Letter Modal */
+    .modal-backdrop{ position:fixed; inset:0; display:none; place-items:center; background:rgba(0,0,0,.35); backdrop-filter: blur(4px); z-index:50; }
+    .modal{ width:min(720px, 92vw); background:var(--white); border-radius:24px; box-shadow: var(--shadow); overflow:hidden; }
+    .modal header{ padding:18px 22px; align-items:flex-start; gap:0; }
+    .modal .title{ font-size: clamp(26px, 4vw, 34px); color:#d81b60; margin:0; font-family:"Great Vibes", cursive; line-height:1; }
+    .modal .content{ 
+        padding:0 22px 22px 22px; 
+        font-size:1.05rem; 
+        line-height:1.6; 
+        background-image: url('https://uploads.onecompiler.io/43b9rueyv/43tnu3b2m/1000081525.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+    .close{ margin-left:auto; background:transparent; border:none; font-size:22px; cursor:pointer; padding:6px; }
+
+    /* New Love Letter Modal Styles */
+    .love-letter-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        display: none;
+        place-items: center;
+        background: rgba(0, 0, 0, .35);
+        backdrop-filter: blur(4px);
+        z-index: 51; /* Z-index is higher to appear above other modals */
+    }
+    .love-letter-modal .love-letter-content {
+        background-color: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        padding: 40px;
+        width: 80%;
+        max-width: 600px;
+        box-sizing: border-box;
+        text-align: center;
+        position: relative;
+    }
+    .love-letter-modal .close-love-letter {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: transparent;
+        border: none;
+        font-size: 22px;
+        cursor: pointer;
+        padding: 6px;
+    }
+
+    .love-letter-modal .heart {
+        position: absolute;
+        background-color: #ff69b4;
+        transform: rotate(-45deg);
+    }
+    .love-letter-modal .heart::before,
+    .love-letter-modal .heart::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-color: #ff69b4;
+        border-radius: 50%;
+    }
+    .love-letter-modal .heart::before { top: -50%; left: 0; }
+    .love-letter-modal .heart::after { top: 0; left: 50%; }
+    .love-letter-modal .heart.top-left { width: 80px; height: 80px; top: 5%; left: 5%; }
+    .love-letter-modal .heart.bottom-right { width: 80px; height: 80px; bottom: 5%; right: 5%; }
+    .love-letter-modal .heart.top-right { width: 40px; height: 40px; top: 1%; right: 15%; opacity: 0.5; }
+    .love-letter-modal .heart.bottom-left { width: 40px; height: 40px; bottom: 1%; left: 15%; opacity: 0.5; }
+
+    .footer-note{ text-align:center; margin-top:18px; opacity:.75; font-size:.95rem }
+
+    /* Confetti */
+    .confetti{ position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:40; }
+    .piece{ position:absolute; width:10px; height:16px; background:var(--gold); opacity:.95; transform:translate(-50%,-50%);
+      animation: fall linear forwards; }
+    @keyframes fall{ to{ transform:translate(var(--x), 110vh) rotate(var(--r)); opacity:.9; } }
+
+    /* Motion safety */
+    @media (prefers-reduced-motion: reduce){
+      .balloon, .flame{ animation:none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="balloon" aria-hidden="true"></div>
+  <div class="balloon" aria-hidden="true"></div>
+  <div class="balloon" aria-hidden="true"></div>
+  <div class="balloon" aria-hidden="true"></div>
+
+  <div class="container">
+    <header>
+      <span class="badge" aria-hidden="true">✨ Birthday Vibes</span>
+      <h1>Happy Birthday!</h1>
+      <p class="subtitle">Wishing you a day filled with love, laughter, and sweet surprises. 💖</p>
+    </header>
+
+    <section class="stage" aria-label="Birthday cake area">
+      <div class="cake" role="img" aria-label="A cute three-tier pink birthday cake with a candle">
+        <div class="layer tier3">
+          <div class="candle"></div>
+          <div class="flame" aria-hidden="true"></div>
+          <div class="drip"></div><div class="drip"></div><div class="drip"></div><div class="drip"></div>
+        </div>
+        <div class="layer tier2">
+          <div class="drip"></div><div class="drip"></div><div class="drip"></div><div class="drip"></div>
+        </div>
+        <div class="layer tier1">
+          <div class="drip"></div><div class="drip"></div><div class="drip"></div><div class="drip"></div>
+        </div>
+        <div class="plate"></div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button class="btn" id="surpriseBtn" type="button">Open Surprise 💌</button>
+      <button class="btn" id="confettiBtn" type="button" aria-label="Throw confetti">Throw Confetti 🎊</button>
+      <button class="btn" id="wishBtn" type="button">😭🌷</button>
+      <button class="btn" id="wish2Btn" type="button">💌 </button>
+    </div>
+
+    <p class="footer-note">I love you 😭🫂💋</p>
+  </div>
+
+  <div class="modal-backdrop" id="backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal">
+      <header>
+        <h2 class="title">A Little Birthday Letter 💌</h2>
+        <button class="close" id="closeModal" aria-label="Close">✕</button>
+      </header>
+      <div class="content" contenteditable="true" aria-label="Editable birthday message">
+        <p>Dear <strong>Aaru 🌷</strong>,</p>
+        <p>
+          Today is all about <em>you</em>—your smile, your kindness, and the happiness you bring to everyone around you.
+          May this new year of life be sprinkled with sweet moments, good health, and big dreams coming true.
+        </p>
+        <p>
+          Keep shining bright and remember: you are loved more than the sprinkles on this cake! 🎂✨
+        </p>
+        <p>With love,<br/>— <em>Himanshu</em></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="video-modal-backdrop" id="videoBackdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="video-modal">
+      <iframe id="videoPlayer" width="100%" height="100%" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <button class="close" id="closeVideoModal" aria-label="Close">✕</button>
+  </div>
+
+  <div class="love-letter-modal-backdrop" id="loveLetterBackdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="love-letter-modal">
+        <button class="close-love-letter" id="closeLoveLetterModal" aria-label="Close">✕</button>
+
+        <div class="love-letter-content">
+            <div class="heart top-left"></div>
+            <div class="heart bottom-right"></div>
+            <div class="heart top-right"></div>
+            <div class="heart bottom-left"></div>
+
+            <div class="letter-container">
+                <h1>My Dearest Aradhya,</h1>
+                <p>From the moment I first saw you, my heart knew it had found its home. Your smile lights up my world like the morning sun, and your kindness wraps around me like a warm embrace. Every moment with you feels like a gift, a treasure I never knew I could hold so close.</p>
+                <p>You are my joy, my strength, and my reason to dream of a future filled with love. Your heart, so beautiful and pure, has shown me what it means to truly care, to love without boundaries, and to cherish every shared glance and laugh. With you, I've discovered a love that feels eternal, a connection that grows deeper with every beat of my heart.</p>
+                <p>Aradhya, I want to walk through life with you, hand in hand, through every sunrise and storm. I dream of building a life together, filled with laughter, shared dreams, and unwavering support. I want to be your partner, your confidant, and your forever love. Will you do me the honor of being my lifelong partner, my love, my everything?</p>
+                <p>With all my heart, I promise to love you, cherish you, and stand by your side for all the days of our lives. Say yes, my love, and let's write our story together—a story of love that will last a lifetime.</p>
+                <div class="signature">
+                    <span>Yours forever,</span>
+                    <span>Your Beloved</span>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+
+  <div class="confetti" id="confetti"></div>
+
+  <script>
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    const confettiBtn = document.getElementById('confettiBtn');
+    const backdrop   = document.getElementById('backdrop');
+    const closeModal = document.getElementById('closeModal');
+    const confettiBox= document.getElementById('confetti');
+
+    const wishBtn = document.getElementById('wishBtn');
+    const videoBackdrop = document.getElementById('videoBackdrop');
+    const closeVideoModal = document.getElementById('closeVideoModal');
+    const videoPlayer = document.getElementById('videoPlayer');
+
+    const wish2Btn = document.getElementById('wish2Btn');
+
+    // New love letter modal elements
+    const loveLetterBackdrop = document.getElementById('loveLetterBackdrop');
+    const closeLoveLetterModal = document.getElementById('closeLoveLetterModal');
+
+    function toggleModal(show){
+      backdrop.style.display = show ? 'grid' : 'none';
+      backdrop.setAttribute('aria-hidden', show ? 'false' : 'true');
+      if(show){ burstConfetti(120); }
+    }
+
+    function toggleVideoModal(show){
+      videoBackdrop.style.display = show ? 'grid' : 'none';
+      videoBackdrop.setAttribute('aria-hidden', show ? 'false' : 'true');
+      
+      // Stop the video when the modal is closed
+      if (!show) {
+        videoPlayer.src = "";
+      } else {
+        // Here is your Google Drive video embed URL
+        videoPlayer.src = "https://drive.google.com/file/d/10EIa0-3a7jGlIeeXaoBJLuyhA0Mej1vV/preview"; 
+      }
+    }
+    
+    // New function to handle the love letter modal
+    function toggleLoveLetterModal(show) {
+        loveLetterBackdrop.style.display = show ? 'grid' : 'none';
+        loveLetterBackdrop.setAttribute('aria-hidden', show ? 'false' : 'true');
+        if (show) { burstConfetti(120); }
+    }
+
+    surpriseBtn.addEventListener('click', ()=> toggleModal(true));
+    closeModal.addEventListener('click', ()=> toggleModal(false));
+    backdrop.addEventListener('click', (e)=>{ if(e.target === backdrop) toggleModal(false); });
+
+    wishBtn.addEventListener('click', () => toggleVideoModal(true));
+    closeVideoModal.addEventListener('click', () => toggleVideoModal(false));
+    videoBackdrop.addEventListener('click', (e) => { if(e.target === videoBackdrop) toggleVideoModal(false); });
+    
+    // Event listener for the new "Wish 2" button
+    wish2Btn.addEventListener('click', ()=> toggleLoveLetterModal(true));
+    closeLoveLetterModal.addEventListener('click', () => toggleLoveLetterModal(false));
+    loveLetterBackdrop.addEventListener('click', (e) => { if (e.target === loveLetterBackdrop) toggleLoveLetterModal(false); });
+
+    // Confetti helpers
+    function rand(min, max){ return Math.random() * (max - min) + min; }
+
+    function makePiece(x){
+      const el = document.createElement('div');
+      el.className = 'piece';
+      const hue = Math.floor(rand(0, 360));
+      el.style.background = `hsl(${hue} 90% 60%)`;
+      el.style.left = x === undefined ? `${rand(0,100)}%` : `${x}%`;
+      el.style.top = '-5vh';
+      el.style.setProperty('--x', `${rand(-20, 20)}vw`);
+      el.style.setProperty('--r', `${rand(180, 1440)}deg`);
+      el.style.animationDuration = `${rand(2.4, 5.2)}s`;
+      el.style.borderRadius = `${rand(0, 30)}%`;
+      return el;
+    }
+
+    function continuousConfetti(n=50){
+      for(let i=0;i<n;i++){
+        setTimeout(()=> confettiBox.appendChild(makePiece()), rand(0, 2500));
+      }
+    }
+
+    function burstConfetti(n=80){
+      for(let i=0;i<n;i++){
+        setTimeout(()=> confettiBox.appendChild(makePiece(rand(10,90))), rand(0, 600));
+      }
+      // cleanup old pieces
+      setTimeout(()=>{
+        const children = [...confettiBox.children];
+        children.slice(0, Math.max(0, children.length - 200)).forEach(c=> c.remove());
+      }, 4000);
+    }
+
+    confettiBtn.addEventListener('click', ()=> burstConfetti(120));
+
+    // gentle drizzle
+    continuousConfetti(60);
+  </script>
+</body>
+</html>
